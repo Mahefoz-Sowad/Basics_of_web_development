@@ -1,50 +1,76 @@
+const storageKey = 's10-and-a7';
 const form = document.querySelector('#entry-form');
 const tableRows = document.querySelector('#table-rows');
 
-// Load saved rows
-const savedRows = JSON.parse(localStorage.getItem('tableRows') || '[]');
-
-savedRows.forEach(data => addRow(data));
-
-form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    const rowData = {};
-
-    for (const [key, value] of formData.entries()) {
-        rowData[key] = value;
-    }
-
-    addRow(rowData);
-
-    // Save to localStorage
-    savedRows.push(rowData);
-    localStorage.setItem('tableRows', JSON.stringify(savedRows));
-
-    form.reset();
-    form.querySelector('input').focus();
-});
-
-function addRow(data) {
-    const row = document.createElement('tr');
-
-    const columns = tableRows.closest('table')
-        .querySelectorAll('thead th[data-field]');
-
-    for (const column of columns) {
-        const fieldName = column.dataset.field;
-
-        const cell = document.createElement('td');
-        cell.textContent = data[fieldName] || '';
-
-        row.appendChild(cell);
-    }
-
-    tableRows.appendChild(row);
+function loadSubmissions() {
+    return JSON.parse(localStorage.getItem(storageKey) ?? '[]');
 }
 
-document.querySelector('#clear-table').addEventListener('click', () => {
-    localStorage.removeItem('tableRows');
-    tableRows.innerHTML = '';
-});
+if (form) {
+    const formStatus = document.querySelector('#form-status');
+
+    form.addEventListener('input', () => {
+        formStatus.textContent = '';
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const submission = Object.fromEntries(new FormData(form));
+        submission.submittedAt = new Date().toISOString();
+
+        try {
+            const submissions = loadSubmissions();
+            submissions.push(submission);
+            localStorage.setItem(storageKey, JSON.stringify(submissions));
+        } catch {
+            formStatus.textContent = '';
+            const strong = document.createElement('strong');
+            strong.textContent = 'Your message could not be saved in this browser!';
+            formStatus.appendChild(strong);
+            return;
+        }
+
+        form.reset();
+        formStatus.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = 'Thank you for your message!';
+        formStatus.appendChild(strong);
+    });
+}
+
+if (tableRows) {
+    const columns = tableRows.closest('table').querySelectorAll('thead th[data-field]');
+    const clearButton = document.querySelector('#clear-table');
+    const tableStatus = document.querySelector('#table-status');
+
+    try {
+        const submissions = loadSubmissions();
+
+        for (const submission of submissions) {
+            const row = tableRows.insertRow();
+
+            for (const column of columns) {
+                row.insertCell().textContent = submission[column.dataset.field] ?? '';
+            }
+        }
+
+        if (submissions.length === 0) {
+            tableStatus.textContent = 'No submissions yet.';
+        }
+    } catch {
+        tableStatus.textContent = 'The saved submissions could not be loaded.';
+    }
+
+    clearButton.addEventListener('click', () => {
+        try {
+            localStorage.removeItem(storageKey);
+        } catch {
+            tableStatus.textContent = 'The saved submissions could not be cleared.';
+            return;
+        }
+
+        tableRows.replaceChildren();
+        tableStatus.textContent = 'All submissions cleared.';
+    });
+}
