@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/register.css">
     <script src="script.js" defer></script>
     <style>
-        
+
     </style>
 
     <title>Register - Locational Photography by Mahefoz</title>
@@ -33,6 +33,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="html/about.html">About</a></li>
                     <li><a href="#"><b>Register</b></a></li>
+                    <li><a href="registered.html">Registered</a></li>
                 </ul>
             </nav>
         </div>
@@ -47,6 +48,7 @@
                         Join our community to share your favorite locations, save photo spots,
                         and connect with fellow photographers.
                     </p>
+                    <input type="hidden" name="source" value="a7-registration">
                     <p class="required-hint"><small>Fields marked with <strong>*</strong> are required.</small></p>
 
                     <div class="form-group">
@@ -90,27 +92,14 @@
                     </div>
 
                     <button type="submit" class="button">Save details</button>
+                    <p id="form-status" role="status"></p>
+
                 </form>
             </div>
 
-            <div class="container_table">
-                <h2>Saved Entries</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th data-field="name">Name</th>
-                            <th data-field="email">Email address</th>
-                            <th data-field="username">Username</th>
-                            <th data-field="password">Password</th>
-                            <th data-field="user_type">User type</th>
-                            <th data-field="terms">Terms of Use</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-rows"></tbody>
-                </table>
-
-                <button type="button" id="clear-table" class="button">Clear saved data</button>
+            <div>
             </div>
+
         </section>
     </main>
 

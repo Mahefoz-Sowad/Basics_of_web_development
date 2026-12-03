@@ -1,0 +1,76 @@
+<!--
+    Centria Edu - Basics of Web Development
+
+    Original author: Mahefoz Sowad
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/register.css">
+    <script src="script.js" defer></script>
+    <style>
+        
+    </style>
+
+    <title>Register - Locational Photography by Mahefoz</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html"><img src="images/logo.png" alt="Website Logo"></a>
+                </div>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="html/about.html">About</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="#"><b>Registered</b></a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="register-section" id="register">
+            <div class="container_form" id="registration-form">
+            </div>
+
+            <div class="container_table">
+                <h2>Saved Entries</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-field="name">Name</th>
+                            <th data-field="email">Email address</th>
+                            <th data-field="username">Username</th>
+                            <th data-field="password">Password</th>
+                            <th data-field="user_type">User type</th>
+                            <th data-field="terms">Terms of Use</th>
+                            <th data-field="submittedAt">Submitted at (UTC)</th>
+                            <th data-field="source">Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-rows"></tbody>
+                </table>
+
+                <button type="button" id="clear-table" class="button">Clear saved data</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    </footer>
+
+</body>
+
+</html>
