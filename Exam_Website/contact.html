@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Mahefoz's Boat Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">⚓</span>
+        Mahefoz's Boat Shop
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="boat1.html">Special Offer</a></li>
+          <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-panel">
+      <section class="hero-intro">
+        <h1>Contact Us</h1>
+        <p>
+          Fill out the form below and our team will get back to you with availability,
+          details, or viewing times.
+        </p>
+      </section>
+
+      <form class="inquiry-form" method="get">
+        <div class="form-group">
+          <label for="name">Name (required)</label>
+          <input type="text" id="name" name="name" required minlength="2">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address (required)</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+
+        <div class="form-group">
+          <label for="boat">Boat of Interest</label>
+          <select id="boat" name="boat">
+            <option value="Terhi - 475 Twin C">Terhi - 475 Twin C</option>
+            <option value="Buster Magnum CC">Buster Magnum CC</option>
+            <option value="The old tug">The old tug</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message (required)</label>
+          <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+        </div>
+
+        <button class="btn" type="submit">Submit Inquiry</button>
+      </form>
+    </div>
+  </main>
+
+  <dialog id="thank-you-modal" class="simple-modal">
+    <p>Thank you for contacting us!</p>
+    <button type="button" id="close-modal-btn" class="btn">OK</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Mahefoz's Boat Shop</p>
+    </div>
+  </footer>
+
+  <script src="js/inquiry.js"></script>
+</body>
+</html>

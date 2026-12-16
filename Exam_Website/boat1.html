@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terhi - 475 Twin C | Mahefoz's Boat Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">⚓</span>
+        Mahefoz's Boat Shop
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="boat1.html" aria-current="page">Special Offer</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-panel">
+      <p class="back-row"><a class="details-link" href="index.html">&larr; Return to Boats for Sale</a></p>
+
+      <div class="detail-layout">
+        <section aria-label="Boat photo gallery">
+          <img
+            id="main-boat-image"
+            class="gallery-main"
+            src="images/IMG_20261005_124833~2.jpg"
+            alt="Terhi - 475 Twin C main view"
+          >
+          <div class="thumb-row" role="group" aria-label="Select photo">
+            <button
+              type="button"
+              class="thumb-btn"
+              aria-pressed="true"
+              data-full="images/IMG_20261005_124833~2.jpg"
+              data-alt="Terhi - 475 Twin C main view"
+            >
+              <img src="images/IMG_20261005_124833~2.jpg" alt="Thumbnail 1: Main view">
+            </button>
+            <button
+              type="button"
+              class="thumb-btn"
+              aria-pressed="false"
+              data-full="images/IMG_20261005_124850~2.jpg"
+              data-alt="Terhi - 475 Twin C second view"
+            >
+              <img src="images/IMG_20261005_124850~2.jpg" alt="Thumbnail 2: Second view">
+            </button>
+            <button
+              type="button"
+              class="thumb-btn"
+              aria-pressed="false"
+              data-full="images/IMG_20261024_145138~2.jpg"
+              data-alt="Terhi - 475 Twin C third view"
+            >
+              <img src="images/IMG_20261024_145138~2.jpg" alt="Thumbnail 3: Third view">
+            </button>
+          </div>
+        </section>
+
+        <section aria-label="Boat specifications">
+          <h1>Terhi - 475 Twin C</h1>
+          <p class="price detail-price">9 900 €</p>
+          <p class="detail-desc">
+            The Terhi 475 Twin C is an agile, open twin-console motorboat built with durable
+            reinforced plastic and paired with a reliable 50 hp Honda four-stroke outboard.
+            Ideal for day trips, fishing, and island hopping with up to five people.
+          </p>
+
+          <h2 class="spec-heading">Boat Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Registration Number</span><span class="spec-value">P75921</span></li>
+            <li><span class="spec-label">Make &amp; Model</span><span class="spec-value">Terhi 475 Twin C</span></li>
+            <li><span class="spec-label">Boat Type</span><span class="spec-value">Motorboat (Open, Monohull)</span></li>
+            <li><span class="spec-label">Hull Material &amp; Colour</span><span class="spec-value">Reinforced plastic, White</span></li>
+            <li><span class="spec-label">Year / Model Year</span><span class="spec-value">2017 / 2018</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">14 April 2020</span></li>
+            <li><span class="spec-label">Length &amp; Beam</span><span class="spec-value">4.75 m &times; 1.85 m</span></li>
+            <li><span class="spec-label">Draught &amp; Weight</span><span class="spec-value">0.28 m / 370 kg</span></li>
+            <li><span class="spec-label">Category &amp; Capacity</span><span class="spec-value">Category C, 5 people</span></li>
+            <li><span class="spec-label">Max Engine Power</span><span class="spec-value">45.00 kW (61.18 metric hp)</span></li>
+          </ul>
+
+          <h2 class="spec-heading">Engine Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Engine Make &amp; Model</span><span class="spec-value">Honda 50 (Outboard)</span></li>
+            <li><span class="spec-label">Power &amp; Fuel</span><span class="spec-value">36.78 kW (50.00 metric hp), Petrol</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">14 April 2020</span></li>
+          </ul>
+
+          <a class="btn" href="contact.html?boat=Terhi%20-%20475%20Twin%20C">Ask About This Boat</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Mahefoz's Boat Shop</p>
+    </div>
+  </footer>
+
+  <script>
+    const mainImg = document.getElementById("main-boat-image");
+    const thumbs = document.querySelectorAll(".thumb-btn");
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mainImg.src = btn.dataset.full;
+        mainImg.alt = btn.dataset.alt;
+        thumbs.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>

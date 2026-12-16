@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buster Magnum CC | Mahefoz's Boat Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">⚓</span>
+        Mahefoz's Boat Shop
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="boat1.html">Special Offer</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-panel">
+      <p class="back-row"><a class="details-link" href="index.html">&larr; Return to Boats for Sale</a></p>
+
+      <div class="detail-layout">
+        <section aria-label="Boat photo gallery">
+          <img
+            id="main-boat-image"
+            class="gallery-main"
+            src="images/boat2.jpg"
+            alt="Buster Magnum CC aluminum boat main view"
+          >
+          <div class="thumb-row" role="group" aria-label="Select photo">
+            <button
+              type="button"
+              class="thumb-btn"
+              aria-pressed="true"
+              data-full="images/boat2.jpg"
+              data-alt="Buster Magnum CC aluminum boat main view"
+            >
+              <img src="images/boat2.jpg" alt="Thumbnail 1: Main view">
+            </button>
+          </div>
+        </section>
+
+        <section aria-label="Boat specifications">
+          <h1>Buster Magnum CC</h1>
+          <p class="price detail-price">49 000 €</p>
+          <p class="detail-desc">
+            The Buster Magnum CC is a tough, high-performance aluminum center-console boat built
+            for open water runs, sport fishing, and fast commuter trips across choppy bays.
+          </p>
+
+          <h2 class="spec-heading">Boat Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Registration Number</span><span class="spec-value">M84210</span></li>
+            <li><span class="spec-label">Make &amp; Model</span><span class="spec-value">Buster Magnum CC</span></li>
+            <li><span class="spec-label">Boat Type</span><span class="spec-value">Motorboat (Center Console, Monohull)</span></li>
+            <li><span class="spec-label">Hull Material &amp; Colour</span><span class="spec-value">Marine aluminum, Brushed grey</span></li>
+            <li><span class="spec-label">Year / Model Year</span><span class="spec-value">2021 / 2021</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">18 May 2021</span></li>
+            <li><span class="spec-label">Length &amp; Beam</span><span class="spec-value">7.20 m &times; 2.40 m</span></li>
+            <li><span class="spec-label">Draught &amp; Weight</span><span class="spec-value">0.45 m / 1 180 kg</span></li>
+            <li><span class="spec-label">Category &amp; Capacity</span><span class="spec-value">Category B, 8 people</span></li>
+            <li><span class="spec-label">Max Engine Power</span><span class="spec-value">183.88 kW (250.00 metric hp)</span></li>
+          </ul>
+
+          <h2 class="spec-heading">Engine Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Engine Make &amp; Model</span><span class="spec-value">Yamaha F200 (Outboard)</span></li>
+            <li><span class="spec-label">Power &amp; Fuel</span><span class="spec-value">147.10 kW (200.00 metric hp), Petrol</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">18 May 2021</span></li>
+          </ul>
+
+          <a class="btn" href="contact.html?boat=Buster%20Magnum%20CC">Ask About This Boat</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Mahefoz's Boat Shop</p>
+    </div>
+  </footer>
+
+  <script>
+    const mainImg = document.getElementById("main-boat-image");
+    const thumbs = document.querySelectorAll(".thumb-btn");
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mainImg.src = btn.dataset.full;
+        mainImg.alt = btn.dataset.alt;
+        thumbs.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>

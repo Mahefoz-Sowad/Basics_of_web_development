@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The old tug | Mahefoz's Boat Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">⚓</span>
+        Mahefoz's Boat Shop
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="boat1.html">Special Offer</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-panel">
+      <p class="back-row"><a class="details-link" href="index.html">&larr; Return to Boats for Sale</a></p>
+
+      <div class="detail-layout">
+        <section aria-label="Boat photo gallery">
+          <img
+            id="main-boat-image"
+            class="gallery-main"
+            src="images/boat3.jpg"
+            alt="The old tug steel vessel at harbor main view"
+          >
+          <div class="thumb-row" role="group" aria-label="Select photo">
+            <button
+              type="button"
+              class="thumb-btn"
+              aria-pressed="true"
+              data-full="images/boat3.jpg"
+              data-alt="The old tug steel vessel at harbor main view"
+            >
+              <img src="images/boat3.jpg" alt="Thumbnail 1: Harbor view">
+            </button>
+
+          </div>
+        </section>
+
+        <section aria-label="Boat specifications">
+          <h1>The old tug</h1>
+          <p class="price detail-price">1 250 000 €</p>
+          <p class="detail-desc">
+            The old tug is a heavy-duty steel harbor and coastal work vessel with a classic
+            wheelhouse, spacious aft deck, and high torque propulsion suited for towing,
+            marine support, or a custom expedition conversion.
+          </p>
+
+          <h2 class="spec-heading">Boat Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Registration Number</span><span class="spec-value">T90344</span></li>
+            <li><span class="spec-label">Make &amp; Model</span><span class="spec-value">Nordic Yard Tug 58</span></li>
+            <li><span class="spec-label">Boat Type</span><span class="spec-value">Workboat / Tug (Wheelhouse, Monohull)</span></li>
+            <li><span class="spec-label">Hull Material &amp; Colour</span><span class="spec-value">Welded steel, White &amp; Navy</span></li>
+            <li><span class="spec-label">Year / Model Year</span><span class="spec-value">1994 / 1994</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">02 June 1994</span></li>
+            <li><span class="spec-label">Length &amp; Beam</span><span class="spec-value">17.80 m &times; 5.10 m</span></li>
+            <li><span class="spec-label">Draught &amp; Weight</span><span class="spec-value">2.15 m / 48 000 kg</span></li>
+            <li><span class="spec-label">Category &amp; Capacity</span><span class="spec-value">Commercial / Cat B, 12 people</span></li>
+            <li><span class="spec-label">Max Engine Power</span><span class="spec-value">650.00 kW (884.00 metric hp)</span></li>
+          </ul>
+
+          <h2 class="spec-heading">Engine Specifications</h2>
+          <ul class="spec-list">
+            <li><span class="spec-label">Engine Make &amp; Model</span><span class="spec-value">Caterpillar 3412 (Inboard Diesel)</span></li>
+            <li><span class="spec-label">Power &amp; Fuel</span><span class="spec-value">559.00 kW (760.00 metric hp), Diesel</span></li>
+            <li><span class="spec-label">First Put Into Service</span><span class="spec-value">02 June 1994</span></li>
+          </ul>
+
+          <a class="btn" href="contact.html?boat=The%20old%20tug">Ask About This Boat</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Mahefoz's Boat Shop</p>
+    </div>
+  </footer>
+
+  <script>
+    const mainImg = document.getElementById("main-boat-image");
+    const thumbs = document.querySelectorAll(".thumb-btn");
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mainImg.src = btn.dataset.full;
+        mainImg.alt = btn.dataset.alt;
+        thumbs.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>
